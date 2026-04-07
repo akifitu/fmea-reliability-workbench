@@ -1,0 +1,14 @@
+failure_mode_id,action,owner,review_status,affected_requirements,requirement_titles
+FM-001,Add thermal spreader update,Power Team,mitigated,REQ-001,Safe propulsion energy delivery
+FM-001,Reduce climb-rate envelope in hot weather,Power Team,mitigated,REQ-001,Safe propulsion energy delivery
+FM-001,Add overtemperature abort logic,Power Team,mitigated,REQ-001,Safe propulsion energy delivery
+FM-002,Add inertial dead-reckoning fallback,Autonomy Team,mitigated,REQ-002,Degraded navigation fallback
+FM-002,Trigger loiter and operator alert on degraded navigation,Autonomy Team,mitigated,REQ-002,Degraded navigation fallback
+FM-003,Add alternate backhaul path,Comms Team,in_work,REQ-003,Alert delivery within mission latency budget
+FM-003,Prioritize alert messages over bulk telemetry,Comms Team,in_work,REQ-003,Alert delivery within mission latency budget
+FM-004,Seal servo housing,Payload Team,mitigated,REQ-004,Payload delivery accuracy
+FM-004,Add secondary release actuation path,Payload Team,mitigated,REQ-004,Payload delivery accuracy
+FM-005,Flush critical events immediately,Mission Software Team,in_work,REQ-005,Mission log retention and retrieval
+FM-005,Add backup persistent queue,Mission Software Team,in_work,REQ-005,Mission log retention and retrieval
+FM-006,Add coulomb-counting recalibration,Power Team,accepted,REQ-001; REQ-002,Safe propulsion energy delivery; Degraded navigation fallback
+FM-006,Tighten reserve trigger thresholds,Power Team,accepted,REQ-001; REQ-002,Safe propulsion energy delivery; Degraded navigation fallback

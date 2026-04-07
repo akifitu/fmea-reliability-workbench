@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FMEA and Reliability Workbench</title>
+  <style>
+    :root {
+      --bg: #f4eee8;
+      --panel: rgba(255, 251, 247, 0.9);
+      --ink: #231f1b;
+      --muted: #6b635b;
+      --accent: #7c2d12;
+      --accent-dark: #521e0c;
+      --line: rgba(35, 31, 27, 0.12);
+      --shadow: 0 18px 40px rgba(52, 29, 18, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(124, 45, 18, 0.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(20, 83, 45, 0.10), transparent 24%),
+        linear-gradient(180deg, #fffaf5 0%, var(--bg) 100%);
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+    .hero {
+      border-radius: 28px;
+      padding: 30px;
+      color: #fffaf5;
+      background: linear-gradient(135deg, rgba(124, 45, 18, 0.95), rgba(82, 30, 12, 0.95));
+      box-shadow: var(--shadow);
+    }
+    h1, h2 {
+      margin: 0 0 12px;
+      font-family: "Baskerville", "Georgia", serif;
+      letter-spacing: 0.02em;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .card, section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .card {
+      border-radius: 22px;
+      padding: 20px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card span {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 0.84rem;
+      letter-spacing: 0.07em;
+    }
+    .card strong {
+      color: var(--accent-dark);
+      font-size: 1.9rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    section {
+      border-radius: 24px;
+      padding: 22px;
+      overflow: hidden;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .footnote {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      main {
+        width: min(100% - 18px, 1180px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>FMEA and Reliability Workbench</h1>
+      <p>Autonomous emergency supply drone reliability review pack. The dashboard highlights the highest-risk failure modes, residual risk after mitigation, and requirement traceability.</p>
+    </section>
+    <div class="metrics"><article class="card"><span>Failure modes</span><strong>6</strong></article>
+<article class="card"><span>Critical risks</span><strong>5</strong></article>
+<article class="card"><span>Highest RPN item</span><strong>FM-001</strong></article>
+<article class="card"><span>Open or in-work</span><strong>2</strong></article></div>
+    <div class="grid">
+      <section>
+        <div class="section-head"><h2>Critical Risks</h2><span>Initial RPN at or above 150</span></div>
+        <table><thead><tr><th>id</th><th>subsystem</th><th>failure mode</th><th>initial rpn</th><th>residual rpn</th><th>review status</th></tr></thead><tbody><tr><td>FM-001</td><td>power</td><td>Battery pack overheating under sustained climb load</td><td>200</td><td>54</td><td>mitigated</td></tr><tr><td>FM-003</td><td>communications</td><td>Backhaul outage delays alert transmission</td><td>192</td><td>96</td><td>in_work</td></tr><tr><td>FM-002</td><td>autonomy</td><td>GNSS degradation during canyon transit</td><td>180</td><td>72</td><td>mitigated</td></tr><tr><td>FM-006</td><td>power</td><td>State-of-charge estimate drifts low</td><td>168</td><td>72</td><td>accepted</td></tr><tr><td>FM-005</td><td>mission_logging</td><td>Mission logs lost during abrupt power loss</td><td>150</td><td>45</td><td>in_work</td></tr></tbody></table>
+      </section>
+      <section>
+        <div class="section-head"><h2>Mitigation Traceability</h2><span>Action-to-requirement linkage</span></div>
+        <table><thead><tr><th>failure mode id</th><th>action</th><th>owner</th><th>review status</th><th>affected requirements</th></tr></thead><tbody><tr><td>FM-001</td><td>Add thermal spreader update</td><td>Power Team</td><td>mitigated</td><td>REQ-001</td></tr><tr><td>FM-001</td><td>Reduce climb-rate envelope in hot weather</td><td>Power Team</td><td>mitigated</td><td>REQ-001</td></tr><tr><td>FM-001</td><td>Add overtemperature abort logic</td><td>Power Team</td><td>mitigated</td><td>REQ-001</td></tr><tr><td>FM-002</td><td>Add inertial dead-reckoning fallback</td><td>Autonomy Team</td><td>mitigated</td><td>REQ-002</td></tr><tr><td>FM-002</td><td>Trigger loiter and operator alert on degraded navigation</td><td>Autonomy Team</td><td>mitigated</td><td>REQ-002</td></tr><tr><td>FM-003</td><td>Add alternate backhaul path</td><td>Comms Team</td><td>in_work</td><td>REQ-003</td></tr><tr><td>FM-003</td><td>Prioritize alert messages over bulk telemetry</td><td>Comms Team</td><td>in_work</td><td>REQ-003</td></tr><tr><td>FM-004</td><td>Seal servo housing</td><td>Payload Team</td><td>mitigated</td><td>REQ-004</td></tr><tr><td>FM-004</td><td>Add secondary release actuation path</td><td>Payload Team</td><td>mitigated</td><td>REQ-004</td></tr><tr><td>FM-005</td><td>Flush critical events immediately</td><td>Mission Software Team</td><td>in_work</td><td>REQ-005</td></tr><tr><td>FM-005</td><td>Add backup persistent queue</td><td>Mission Software Team</td><td>in_work</td><td>REQ-005</td></tr><tr><td>FM-006</td><td>Add coulomb-counting recalibration</td><td>Power Team</td><td>accepted</td><td>REQ-001; REQ-002</td></tr><tr><td>FM-006</td><td>Tighten reserve trigger thresholds</td><td>Power Team</td><td>accepted</td><td>REQ-001; REQ-002</td></tr></tbody></table>
+      </section>
+      <section class="wide">
+        <div class="section-head"><h2>Failure Register</h2><span>All analyzed failure modes</span></div>
+        <table><thead><tr><th>id</th><th>function name</th><th>subsystem</th><th>review status</th><th>initial rpn</th><th>residual rpn</th><th>risk reduction</th></tr></thead><tbody><tr><td>FM-001</td><td>Provide propulsion power</td><td>power</td><td>mitigated</td><td>200</td><td>54</td><td>146</td></tr><tr><td>FM-003</td><td>Relay operator alerts</td><td>communications</td><td>in_work</td><td>192</td><td>96</td><td>96</td></tr><tr><td>FM-002</td><td>Maintain navigation state</td><td>autonomy</td><td>mitigated</td><td>180</td><td>72</td><td>108</td></tr><tr><td>FM-006</td><td>Provide propulsion power</td><td>power</td><td>accepted</td><td>168</td><td>72</td><td>96</td></tr><tr><td>FM-005</td><td>Preserve mission event logs</td><td>mission_logging</td><td>in_work</td><td>150</td><td>45</td><td>105</td></tr><tr><td>FM-004</td><td>Release medical payload</td><td>payload</td><td>mitigated</td><td>144</td><td>42</td><td>102</td></tr></tbody></table>
+      </section>
+      <section>
+        <div class="section-head"><h2>Validation Errors</h2><span>Must be fixed before review closure</span></div>
+        <ul><li>None</li></ul>
+      </section>
+      <section>
+        <div class="section-head"><h2>Validation Warnings</h2><span>Review observations</span></div>
+        <ul><li>None</li></ul>
+      </section>
+    </div>
+    <p class="footnote">Generated from machine-readable FMEA data using the local CLI. Intended for portfolio and engineering review use.</p>
+  </main>
+</body>
+</html>

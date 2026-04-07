@@ -1,0 +1,23 @@
+[
+  {
+    "id": "REQ-001",
+    "title": "Safe propulsion energy delivery"
+  },
+  {
+    "id": "REQ-002",
+    "title": "Degraded navigation fallback"
+  },
+  {
+    "id": "REQ-003",
+    "title": "Alert delivery within mission latency budget"
+  },
+  {
+    "id": "REQ-004",
+    "title": "Payload delivery accuracy"
+  },
+  {
+    "id": "REQ-005",
+    "title": "Mission log retention and retrieval"
+  }
+]
+

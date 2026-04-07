@@ -1,0 +1,152 @@
+[
+  {
+    "id": "FM-001",
+    "function_id": "FUNC-001",
+    "failure_mode": "Battery pack overheating under sustained climb load",
+    "cause": "Cooling path restriction and underestimated thermal load in hot weather.",
+    "effect_local": "Battery temperature exceeds safe threshold and power derates.",
+    "effect_system": "Aircraft may abort mission or lose propulsion margin.",
+    "severity": 10,
+    "occurrence": 4,
+    "detection": 5,
+    "current_controls": [
+      "Cell temperature telemetry",
+      "Preflight thermal health check"
+    ],
+    "recommended_actions": [
+      "Add thermal spreader update",
+      "Reduce climb-rate envelope in hot weather",
+      "Add overtemperature abort logic"
+    ],
+    "related_requirements": ["REQ-001"],
+    "owner": "Power Team",
+    "review_status": "mitigated",
+    "residual_severity": 9,
+    "residual_occurrence": 2,
+    "residual_detection": 3
+  },
+  {
+    "id": "FM-002",
+    "function_id": "FUNC-002",
+    "failure_mode": "GNSS degradation during canyon transit",
+    "cause": "Multipath and signal blockage near terrain or infrastructure.",
+    "effect_local": "Position estimate diverges and route confidence drops.",
+    "effect_system": "Vehicle may drift from approved corridor without fallback.",
+    "severity": 9,
+    "occurrence": 5,
+    "detection": 4,
+    "current_controls": [
+      "GNSS quality thresholding",
+      "Geofence monitoring"
+    ],
+    "recommended_actions": [
+      "Add inertial dead-reckoning fallback",
+      "Trigger loiter and operator alert on degraded navigation"
+    ],
+    "related_requirements": ["REQ-002"],
+    "owner": "Autonomy Team",
+    "review_status": "mitigated",
+    "residual_severity": 8,
+    "residual_occurrence": 3,
+    "residual_detection": 3
+  },
+  {
+    "id": "FM-003",
+    "function_id": "FUNC-003",
+    "failure_mode": "Backhaul outage delays alert transmission",
+    "cause": "LTE service interruption in disaster area coverage gap.",
+    "effect_local": "Alert queue grows and telemetry freshness degrades.",
+    "effect_system": "Response center receives delayed or missing hazard alerts.",
+    "severity": 8,
+    "occurrence": 6,
+    "detection": 4,
+    "current_controls": [
+      "Link-status heartbeat",
+      "Local queue buffering"
+    ],
+    "recommended_actions": [
+      "Add alternate backhaul path",
+      "Prioritize alert messages over bulk telemetry"
+    ],
+    "related_requirements": ["REQ-003"],
+    "owner": "Comms Team",
+    "review_status": "in_work",
+    "residual_severity": 8,
+    "residual_occurrence": 4,
+    "residual_detection": 3
+  },
+  {
+    "id": "FM-004",
+    "function_id": "FUNC-004",
+    "failure_mode": "Payload release servo jams closed",
+    "cause": "Dust contamination and insufficient servo torque margin.",
+    "effect_local": "Medical kit cannot be released at target location.",
+    "effect_system": "Mission fails to deliver aid and may require risky re-approach.",
+    "severity": 8,
+    "occurrence": 3,
+    "detection": 6,
+    "current_controls": [
+      "Preflight release functional test"
+    ],
+    "recommended_actions": [
+      "Seal servo housing",
+      "Add secondary release actuation path"
+    ],
+    "related_requirements": ["REQ-004"],
+    "owner": "Payload Team",
+    "review_status": "mitigated",
+    "residual_severity": 7,
+    "residual_occurrence": 2,
+    "residual_detection": 3
+  },
+  {
+    "id": "FM-005",
+    "function_id": "FUNC-005",
+    "failure_mode": "Mission logs lost during abrupt power loss",
+    "cause": "Buffered events not flushed before system brownout.",
+    "effect_local": "Last mission events and operator actions are missing.",
+    "effect_system": "Post-mission audit and incident review become incomplete.",
+    "severity": 6,
+    "occurrence": 5,
+    "detection": 5,
+    "current_controls": [
+      "Periodic event batching"
+    ],
+    "recommended_actions": [
+      "Flush critical events immediately",
+      "Add backup persistent queue"
+    ],
+    "related_requirements": ["REQ-005"],
+    "owner": "Mission Software Team",
+    "review_status": "in_work",
+    "residual_severity": 5,
+    "residual_occurrence": 3,
+    "residual_detection": 3
+  },
+  {
+    "id": "FM-006",
+    "function_id": "FUNC-001",
+    "failure_mode": "State-of-charge estimate drifts low",
+    "cause": "Battery model mismatch after cell aging.",
+    "effect_local": "Available energy estimate becomes unreliable.",
+    "effect_system": "Mission planner may over-commit route length and lose reserve margin.",
+    "severity": 7,
+    "occurrence": 4,
+    "detection": 6,
+    "current_controls": [
+      "Voltage-based reserve checks",
+      "Periodic calibration flights"
+    ],
+    "recommended_actions": [
+      "Add coulomb-counting recalibration",
+      "Tighten reserve trigger thresholds"
+    ],
+    "related_requirements": ["REQ-001", "REQ-002"],
+    "owner": "Power Team",
+    "review_status": "accepted",
+    "residual_severity": 6,
+    "residual_occurrence": 3,
+    "residual_detection": 4
+  }
+]
+

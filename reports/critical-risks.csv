@@ -1,0 +1,6 @@
+id,function_id,function_name,subsystem,failure_mode,owner,review_status,severity,occurrence,detection,initial_rpn,residual_rpn,risk_reduction,related_requirements
+FM-001,FUNC-001,Provide propulsion power,power,Battery pack overheating under sustained climb load,Power Team,mitigated,10,4,5,200,54,146,REQ-001
+FM-003,FUNC-003,Relay operator alerts,communications,Backhaul outage delays alert transmission,Comms Team,in_work,8,6,4,192,96,96,REQ-003
+FM-002,FUNC-002,Maintain navigation state,autonomy,GNSS degradation during canyon transit,Autonomy Team,mitigated,9,5,4,180,72,108,REQ-002
+FM-006,FUNC-001,Provide propulsion power,power,State-of-charge estimate drifts low,Power Team,accepted,7,4,6,168,72,96,REQ-001; REQ-002
+FM-005,FUNC-005,Preserve mission event logs,mission_logging,Mission logs lost during abrupt power loss,Mission Software Team,in_work,6,5,5,150,45,105,REQ-005

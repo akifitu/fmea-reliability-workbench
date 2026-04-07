@@ -1,0 +1,38 @@
+[
+  {
+    "id": "FUNC-001",
+    "name": "Provide propulsion power",
+    "subsystem": "power",
+    "owner": "Power Team",
+    "description": "Supply stable energy to propulsion, avionics, and payload loads during mission execution."
+  },
+  {
+    "id": "FUNC-002",
+    "name": "Maintain navigation state",
+    "subsystem": "autonomy",
+    "owner": "Autonomy Team",
+    "description": "Provide accurate position and fallback behavior during route execution."
+  },
+  {
+    "id": "FUNC-003",
+    "name": "Relay operator alerts",
+    "subsystem": "communications",
+    "owner": "Comms Team",
+    "description": "Transmit alerts, telemetry, and degraded-mode updates to the ground response center."
+  },
+  {
+    "id": "FUNC-004",
+    "name": "Release medical payload",
+    "subsystem": "payload",
+    "owner": "Payload Team",
+    "description": "Deliver the medical kit at the designated drop zone with acceptable accuracy."
+  },
+  {
+    "id": "FUNC-005",
+    "name": "Preserve mission event logs",
+    "subsystem": "mission_logging",
+    "owner": "Mission Software Team",
+    "description": "Retain operator actions, flight events, and alert history for audit and post-mission review."
+  }
+]
+
